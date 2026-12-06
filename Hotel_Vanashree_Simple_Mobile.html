@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b32">
+<title>Hotel Vanashree – ऑर्डर वही</title>
+<style>
+:root{--g:#174b32;--g2:#eaf3ec;--gold:#f3c64e;--bg:#f5f7f4;--ink:#1d2921;--muted:#68756c;--line:#dfe6df;--red:#a93434}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;font-size:17px}
+header{background:var(--g);color:white;padding:17px 15px;text-align:center}
+header h1{font-size:23px;margin:0 0 5px}header p{font-size:14px;margin:0;color:#e2eee5}
+main{max-width:620px;margin:auto;padding:12px 11px 35px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 13px}
+.nav button{padding:13px 5px;border:0;border-radius:12px;background:white;color:var(--g);font-size:15px;font-weight:800;box-shadow:0 1px 4px #0001}
+.nav button.active{background:var(--g);color:white}
+.card{background:white;border-radius:15px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #163d2510}
+h2{font-size:21px;color:var(--g);margin:0 0 14px}
+label{display:block;font-weight:800;font-size:16px;margin:13px 0 7px}
+input{width:100%;font-size:18px;padding:14px;border:2px solid var(--line);border-radius:11px;background:white;color:var(--ink)}
+input:focus{outline:2px solid #9bc6a8;border-color:var(--g)}
+.menurow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0}
+.dish{font-size:17px;font-weight:800}.price{color:var(--muted);font-size:14px;margin-top:4px}
+.counter{display:flex;align-items:center;gap:9px}.counter button{width:42px;height:42px;border:0;border-radius:10px;background:var(--g2);color:var(--g);font-size:25px;font-weight:900}.counter span{min-width:20px;text-align:center;font-size:20px;font-weight:800}
+.bigbtn{width:100%;border:0;border-radius:12px;padding:16px;font-size:19px;font-weight:900;background:var(--g);color:white;margin-top:10px}
+.goldbtn{background:var(--gold);color:#30260d}.lightbtn{background:var(--g2);color:var(--g)}
+.statusbox{background:#fff6d9;border:1px solid #f0dfa7;border-radius:11px;padding:12px;font-size:14px;margin-bottom:12px}
+.total{font-size:25px;font-weight:900;color:var(--g);text-align:center;padding:12px;background:var(--g2);border-radius:12px;margin:12px 0}
+.choice{display:flex;gap:9px}.choice button{flex:1;padding:14px 6px;border:2px solid var(--line);border-radius:11px;background:white;font-size:16px;font-weight:800}.choice button.selected{border-color:var(--g);background:var(--g2);color:var(--g)}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.order{padding:13px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}
+.order strong{font-size:17px}.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:800;background:#eaf3ec;color:var(--g)}.tag.no{background:#fff0d4;color:#795500}
+.rowbtn{display:flex;gap:8px;margin-top:9px}.rowbtn button{flex:1;padding:11px 5px;border:0;border-radius:9px;background:var(--g2);color:var(--g);font-weight:800;font-size:15px}
+.bill{background:white;padding:18px;border:1px dashed #999;max-width:100%}.bill h2{text-align:center;margin:0}.bill .center{text-align:center}.bill table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.bill td,.bill th{padding:8px 3px;border-bottom:1px solid #ddd;text-align:left}.bill .r{text-align:right}.bill p{line-height:1.5}.billtotal{font-weight:900;font-size:19px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media print{body{background:white}.no-print,header,.nav,footer{display:none!important}main{padding:0;margin:0}.card{box-shadow:none;padding:0}.bill{border:0}}
+</style>
+</head>
+<body>
+<header><h1>🍽️ HOTEL VANASHREE</h1><p>ऑर्डर आणि बिल वही</p></header>
+<main>
+<div class="nav no-print">
+<button class="active" data-page="new">➕ नवीन ऑर्डर</button>
+<button data-page="old">🔎 जुनी बिले</button>
+<button data-page="today">📒 आजचा हिशोब</button>
+</div>
+
+<section id="new" class="page">
+<div class="statusbox" id="timeMsg">🕓 ऑर्डर दुपारी ४ वाजेपर्यंत घ्या.</div>
+<div class="card">
+<h2>१. ग्राहकाची माहिती</h2>
+<label>मोबाईल नंबर *</label>
+<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="उदा. 9876543210">
+<label>ग्राहकाचे नाव (असल्यास)</label>
+<input id="name" placeholder="नाव लिहा">
+<label>किती लोक येणार? *</label>
+<input id="people" type="number" min="1" value="1">
+<label>ऑर्डरची तारीख</label>
+<input id="date" type="date">
+</div>
+<div class="card">
+<h2>२. काय ऑर्डर दिली?</h2>
+<p class="small">हवी असलेल्या थाळीसमोर + दाबून संख्या वाढवा.</p>
+<div id="menu"></div>
+<div class="total">एकूण बिल: <span id="total">₹0</span></div>
+</div>
+<div class="card">
+<h2>३. ₹२०० आगाऊ मिळाले का?</h2>
+<div class="choice">
+<button id="paidNo" class="selected" type="button">नाही, बाकी आहे</button>
+<button id="paidYes" type="button">हो, मिळाले</button>
+</div>
+<label>आगाऊ रक्कम (₹)</label>
+<input id="advance" type="number" min="0" value="200">
+<p class="small">UPI ने पैसे मिळाले तरी पेमेंट तपासून मग “हो, मिळाले” निवडा.</p>
+<div class="total" style="font-size:20px">बाकी रक्कम: <span id="balance">₹0</span></div>
+<label>काही सांगायचे आहे का? (ऐच्छिक)</label>
+<input id="note" placeholder="उदा. कमी तिखट">
+<button class="bigbtn goldbtn" id="save">ऑर्डर सेव्ह करा</button>
+</div>
+</section>
+
+<section id="old" class="page hidden">
+<div class="card">
+<h2>जुने बिल शोधा</h2>
+<label>ग्राहकाचा मोबाईल नंबर टाका</label>
+<input id="findPhone" inputmode="numeric" maxlength="10" placeholder="मोबाईल नंबर">
+<button class="bigbtn" id="find">बिल शोधा</button>
+<button class="bigbtn lightbtn" id="all">सर्व बिले दाखवा</button>
+<div id="results" style="margin-top:12px"></div>
+</div>
+<div class="card hidden" id="billCard">
+<div id="bill"></div>
+<button class="bigbtn no-print" onclick="window.print()">🖨️ बिल प्रिंट / PDF</button>
+</div>
+</section>
+
+<section id="today" class="page hidden">
+<div class="card">
+<h2>आजचा हिशोब</h2>
+<div class="total">आजच्या ऑर्डर्स: <span id="count">0</span></div>
+<p>एकूण लोक: <b id="persons">0</b></p>
+<p>मिळालेले आगाऊ पैसे: <b id="got">₹0</b></p>
+<p>आगाऊ बाकी असलेल्या ऑर्डर्स: <b id="due">0</b></p>
+<button class="bigbtn lightbtn" id="backup">डेटाचा Backup डाउनलोड करा</button>
+<p class="small">महत्त्वाचे: हा डेटा याच मोबाईलच्या ब्राउझरमध्ये सेव्ह होतो. मोबाईल बदलण्यापूर्वी Backup घ्या.</p>
+</div>
+</section>
+</main>
+<footer>Hotel Vanashree · वापरण्यास सोपी ऑर्डर वही</footer>
+<script>
+const dishes=[["गावरान चिकन थाळी",250],["मटण थाळी",300],["अंडागिरी थाळी",160],["शाकाहारी थाळी",220]];
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+let data=[];try{data=JSON.parse(localStorage.getItem("vanashree_simple_orders")||"[]")}catch(e){}
+let paid=false,qty=[0,0,0,0];
+$("date").value=today();
+function drawMenu(){
+$("menu").innerHTML=dishes.map((d,i)=>`<div class="menurow"><div><div class="dish">${d[0]}</div><div class="price">${money(d[1])} प्रति थाळी</div></div><div class="counter"><button type="button" onclick="changeQty(${i},-1)">−</button><span id="qty${i}">${qty[i]}</span><button type="button" onclick="changeQty(${i},1)">+</button></div></div>`).join("");
+}
+function total(){return dishes.reduce((s,d,i)=>s+d[1]*qty[i],0)}
+function refresh(){let t=total(),a=paid?Number($("advance").value||200):0;$("total").textContent=money(t);$("balance").textContent=money(Math.max(0,t-a))}
+window.changeQty=(i,n)=>{qty[i]=Math.max(0,qty[i]+n);$("qty"+i).textContent=qty[i];refresh()};
+$("paidNo").onclick=()=>{paid=false;$("paidNo").classList.add("selected");$("paidYes").classList.remove("selected");refresh()};
+$("paidYes").onclick=()=>{paid=true;$("paidYes").classList.add("selected");$("paidNo").classList.remove("selected");refresh()};
+$("advance").oninput=refresh;
+drawMenu();refresh();
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.page));if(b.dataset.page==="today")todayReport()});
+$("save").onclick=()=>{
+let phone=$("phone").value.trim(),people=Number($("people").value),t=total();
+if(!/^\d{10}$/.test(phone)){alert("कृपया १० अंकी मोबाईल नंबर टाका.");$("phone").focus();return}
+if(!people||people<1){alert("किती लोक येणार ते लिहा.");return}
+if(!t){alert("किमान एक थाळी निवडा.");return}
+let now=new Date(),date=$("date").value;
+if(date===today()&&now.getHours()>=16){alert("आज दुपारी ४ नंतर ऑर्डर बंद आहेत.");return}
+let adv=paid?Number($("advance").value||200):0;if(adv<0||adv>t){alert("आगाऊ रक्कम तपासा.");return}
+let items=dishes.map((d,i)=>({name:d[0],price:d[1],qty:qty[i]})).filter(x=>x.qty);
+let o={id:"HV"+Date.now(),phone,name:$("name").value.trim(),people,date,created:new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),items,total:t,advance:adv,paid,note:$("note").value.trim()};
+data.unshift(o);localStorage.setItem("vanashree_simple_orders",JSON.stringify(data));
+alert("ऑर्डर सेव्ह झाली!");
+showBill(o);
+qty=[0,0,0,0];drawMenu();$("phone").value="";$("name").value="";$("people").value=1;$("note").value="";paid=false;$("paidNo").classList.add("selected");$("paidYes").classList.remove("selected");$("advance").value=200;refresh();
+document.querySelector('[data-page="old"]').click();$("billCard").classList.remove("hidden");
+};
+function billHTML(o){return `<div class="bill"><h2>HOTEL VANASHREE</h2><div class="center">ऑर्डर बिल</div><hr><p><b>बिल नंबर:</b> ${o.id}<br><b>तारीख:</b> ${o.date}　 <b>वेळ:</b> ${o.created}<br><b>ग्राहक:</b> ${o.name||"—"}<br><b>मोबाईल:</b> ${o.phone}<br><b>लोक:</b> ${o.people}</p><table><tr><th>थाळी</th><th>संख्या</th><th class="r">रक्कम</th></tr>${o.items.map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join("")}</table><p class="billtotal">एकूण बिल <span style="float:right">${money(o.total)}</span></p><p>आगाऊ मिळाले <span style="float:right">${money(o.advance)} ${o.paid?"(मिळाले":"(बाकी"}${o.paid?")":")"}</span></p><p class="billtotal">बाकी रक्कम <span style="float:right">${money(o.total-o.advance)}</span></p>${o.note?`<p>सूचना: ${o.note}</p>`:""}<hr><div class="center">धन्यवाद! पुन्हा भेट द्या.</div></div>`}
+function showBill(o){$("bill").innerHTML=billHTML(o);$("billCard").classList.remove("hidden")}
+function listOrders(arr){$("results").innerHTML=arr.length?arr.map(o=>`<div class="order"><strong>${o.name||"ग्राहक"} – ${o.phone}</strong><br><span class="small">${o.date} · ${o.people} लोक · ${money(o.total)}</span><br><span class="tag ${o.paid?"":"no"}">${o.paid?"₹200 मिळाले":"आगाऊ बाकी"}</span><div class="rowbtn"><button onclick="viewBill('${o.id}')">बिल पाहा</button><button onclick="printBill('${o.id}')">प्रिंट</button></div></div>`).join(""):"<p>बिल सापडले नाही.</p>"}
+window.viewBill=id=>{let o=data.find(x=>x.id===id);if(o)showBill(o)};
+window.printBill=id=>{let o=data.find(x=>x.id===id);if(o){showBill(o);window.print()}};
+$("find").onclick=()=>{let p=$("findPhone").value.trim();if(!p){alert("मोबाईल नंबर टाका.");return}listOrders(data.filter(o=>o.phone.includes(p)))};
+$("all").onclick=()=>listOrders(data);
+function todayReport(){let a=data.filter(o=>o.date===today());$("count").textContent=a.length;$("persons").textContent=a.reduce((s,o)=>s+o.people,0);$("got").textContent=money(a.reduce((s,o)=>s+o.advance,0));$("due").textContent=a.filter(o=>!o.paid).length}
+$("backup").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Hotel-Vanashree-Backup.json";a.click();URL.revokeObjectURL(a.href)};
+if(new Date().getHours()>=16)$("timeMsg").textContent="आजची ४ वाजेची ऑर्डर वेळ संपली आहे. नवीन ऑर्डर उद्याच्या तारखेसाठी नोंदवा.";
+</script>
+</body>
+</html>
